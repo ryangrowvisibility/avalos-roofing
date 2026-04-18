@@ -1,26 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Overpass:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Overpass', sans-serif;
+  --color-bg: oklch(0.98 0.010 70);
+  --color-dark: oklch(0.18 0.030 35);
+  --color-terra: oklch(0.58 0.14 42);
+  --color-gold: oklch(0.72 0.13 75);
+  --color-text: oklch(0.17 0.025 35);
+  --color-text-muted: oklch(0.48 0.020 35);
+  --color-border: oklch(0.88 0.018 70);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html, body {
+  background-color: oklch(0.98 0.010 70) !important;
+  color: oklch(0.17 0.025 35);
+  font-family: 'Overpass', sans-serif;
+}
+
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.65s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.anim-delay-1 { animation-delay: 80ms; }
+.anim-delay-2 { animation-delay: 180ms; }
+.anim-delay-3 { animation-delay: 280ms; }
+.anim-delay-4 { animation-delay: 380ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up {
+    animation: none;
+    opacity: 1;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
